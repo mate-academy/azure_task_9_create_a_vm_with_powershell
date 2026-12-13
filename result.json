@@ -1,0 +1,16 @@
+{
+    "ResourceGroupName": "mate-azure-task-9",
+    "VirtualMachineName": "matebox",
+    "Location": "denmarkeast",
+    "VMSize": "Standard_B1s",
+    "Image": "Ubuntu2204",
+    "NetworkSecurityGroup": "defaultnsg",
+    "VirtualNetwork": "vnet",
+    "Subnet": "default",
+    "PublicIP": "linuxboxpip",
+    "SSHKey": "linuxboxsshkey",
+    "ApplicationPort": 8080,
+    "ApplicationStatus": "HTTP 200 OK",
+    "ValidationStatus": "Passed",
+    "ResourceGroupDeleted": true
+}
