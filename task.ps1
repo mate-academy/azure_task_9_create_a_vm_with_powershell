@@ -1,3 +1,6 @@
+param(
+    [string]$sshKeyPath = "$HOME/.ssh/id_ed25519.pub"
+)
 $ErrorActionPreference = "Stop"
 $location = "denmarkeast" # any region that is available in your Azure subscription
 $resourceGroupName = "mate-azure-task-9"
@@ -8,7 +11,6 @@ $vnetAddressPrefix = "10.0.0.0/16"
 $subnetAddressPrefix = "10.0.0.0/24"
 $publicIpAddressName = "linuxboxpip"
 $sshKeyName = "linuxboxsshkey"
-$sshKeyPublicKey = (Get-Content "~/.ssh/id_ed25519.pub" -Raw).Trim()
 $vmName = "matebox"
 $vmImage = "Ubuntu2204"
 $vmSize = "Standard_B1s"
@@ -43,11 +45,23 @@ $publicIp = New-AzPublicIpAddress `
     -DomainNameLabel "sasha-matebox-task9"
 
 Write-Host "Creating an SSH key resource ..."
-$sshKey = New-AzSshKey `
-    -Name $sshKeyName `
-    -ResourceGroupName $resourceGroupName `
-    -Location $location `
-    -PublicKey $sshKeyPublicKey
+if (Test-Path -LiteralPath $sshKeyPath -PathType Leaf) {
+    $sshKeyPublicKey = (Get-Content -LiteralPath $sshKeyPath -Raw).Trim()
+
+    $sshKey = New-AzSshKey `
+        -Name $sshKeyName `
+        -ResourceGroupName $resourceGroupName `
+        -Location $location `
+        -PublicKey $sshKeyPublicKey
+}
+else {
+    Write-Host "Generating a new SSH key pair..."
+
+    $sshKey = New-AzSshKey `
+        -Name $sshKeyName `
+        -ResourceGroupName $resourceGroupName `
+        -Location $location
+}
 
 Write-Host "Creating virtual machine $vmName ..."
 
